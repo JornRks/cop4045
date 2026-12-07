@@ -1,0 +1,22 @@
+<table cellpadding="5">
+    <thead>
+        <tr>
+            <th scope="col">Author</th>
+            <th scope="col">Date and Time</th>
+            <th scope="col">Comment</th>
+            <th scope="col">Hashtags</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for post in comments %}
+        <tr>
+            <td>{{ post.author }}</td>
+            <td>{{ post.date_time }}</td>
+            <td style="white-space: pre-wrap">{{ post.comment }}</td>
+            <td>{{ post.hashtags }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">{{ empty_message | default("No comments yet.") }}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>

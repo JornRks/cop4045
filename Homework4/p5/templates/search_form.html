@@ -1,0 +1,12 @@
+<h2>Search Comments</h2>
+<form method="post" action="{{ url_for('search') }}">
+    <p>
+        <label for="search_text">Enter search text:</label>
+        <input type="text" id="search_text" name="search_text" value="{{ search_text }}">
+    </p>
+    <p>
+        <label for="search_author">Author:</label>
+        <input type="text" id="search_author" name="search_author" value="{{ search_author }}">
+    </p>
+    <button type="submit">Search</button>
+</form>

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Search Results | My Python Comment Page</title>
+    </head>
+    <body>
+        <h1>Search Results{% if search_text %} for "{{ search_text }}"{% endif %}{% if search_author %} by {{ search_author }}{% endif %}</h1>
+
+        {% include "posts_table.html" %}
+        {% include "search_form.html" %}
+
+        <p>Back to the <a href="{{ url_for('index') }}">main page</a>.</p>
+        <footer><p><small>Program author: Jorn Rutkis</small></p></footer>
+    </body>
+</html>

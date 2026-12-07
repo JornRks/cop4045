@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>My Python Comment Page</title>
+    </head>
+    <body>
+        {% if username %}
+        <h1>Hello {{ username }}!</h1>
+        {% else %}
+        <h1>Comments</h1>
+        {% endif %}
+
+        {% if error %}
+        <p role="alert">{{ error }}</p>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('index') }}">
+            <p>
+                <label for="username">User Name:</label>
+                <input type="text" id="username" name="username" value="{{ username }}" required>
+            </p>
+            <p>
+                <label for="hashtags">Hashtags:</label>
+                <input type="text" id="hashtags" name="hashtags" value="{{ hashtags }}" placeholder="#NBA,#Heat">
+            </p>
+            <p>
+                <label for="comment">Comment:</label><br>
+                <textarea id="comment" name="comment" rows="5" cols="40" required>{{ comment }}</textarea>
+            </p>
+            <button type="submit">Send Comment</button>
+        </form>
+
+        {% include "search_form.html" %}
+
+        <h2>Recent Posts</h2>
+        {% include "posts_table.html" %}
+
+        <footer><p><small>Program author: Jorn Rutkis</small></p></footer>
+    </body>
+</html>
